@@ -1,0 +1,6 @@
+{
+  "name": "VoltForge SPICE",
+  "description": "Complete electronic schematic capture, SPICE MNA circuit simulation engine, semiconductor device modeling, and interactive waveform analyzer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

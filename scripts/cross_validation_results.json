@@ -1,0 +1,70 @@
+{
+  "pythonVersion": "3.11.2",
+  "note": "External SPICE binaries (ngspice/xyce) and numpy/scipy/sympy are unavailable in this container; pure Python 3.11 stdlib independent solvers (Gaussian elimination, RK4 ODE integrator, 90-step bisection) used.",
+  "allCrossValidated": true,
+  "comparisons": [
+    {
+      "id": "basic_multi_i",
+      "method": "Python Gaussian Elimination (2x2 Nodal)",
+      "py_ref": "2.750000 V",
+      "vf_sim": "2.750000 V",
+      "diff": 0.0,
+      "unit": "V",
+      "tol": 1e-06
+    },
+    {
+      "id": "dyn_rc_charge",
+      "method": "Python Pure RK4 ODE (dt=2us) Full-Waveform RMSE",
+      "py_ref": "Vc(1ms)=3.160603 V",
+      "vf_sim": "Vc(1ms)=3.160544 V",
+      "diff": 4.808900706093651e-05,
+      "unit": "V RMSE",
+      "tol": 0.001
+    },
+    {
+      "id": "dyn_rl_step",
+      "method": "Python Pure RK4 ODE (dt=0.2us) Full-Waveform RMSE",
+      "py_ref": "I(100us)=63.2121 mA",
+      "vf_sim": "I(100us)=63.2109 mA",
+      "diff": 9.617721769792932e-07,
+      "unit": "A RMSE",
+      "tol": 0.0002
+    },
+    {
+      "id": "dyn_rlc_ring",
+      "method": "Python Pure RK4 2nd-Order ODE (dt=0.1us) Full-Waveform RMSE",
+      "py_ref": "Peak=9.2723 V",
+      "vf_sim": "Peak=9.2666 V",
+      "diff": 0.005011348541607954,
+      "unit": "V RMSE",
+      "tol": 0.02
+    },
+    {
+      "id": "semi_diode_fwd",
+      "method": "Python 90-step Bisection Shockley+Rs",
+      "py_ref": "0.690559 V",
+      "vf_sim": "0.690559 V",
+      "diff": 2.1609490985508018e-07,
+      "unit": "V",
+      "tol": 0.0001
+    },
+    {
+      "id": "semi_zener",
+      "method": "Python 90-step Bisection Zener Breakdown",
+      "py_ref": "5.18435 V",
+      "vf_sim": "5.18435 V",
+      "diff": 1.5873820151668383e-06,
+      "unit": "V",
+      "tol": 0.0001
+    },
+    {
+      "id": "adv_pwm_switch",
+      "method": "Python RK4 (dt=100ns) + Nonlinear S1/1N4148 KCL Solve",
+      "py_ref": "3.3638 V",
+      "vf_sim": "3.3790 V",
+      "diff": 0.015173647607597207,
+      "unit": "V (steady-state avg)",
+      "tol": 0.05
+    }
+  ]
+}
